@@ -1,0 +1,221 @@
+
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name= "viewport"  content="width=device-width, initial-scale=1.0">
+        <title>REGISTRATION FORM</title>
+        <link rel="stylesheet" href="newreg.css">
+        <link rel="icon" type="image/png" href="/images/NB.png">
+
+    </head>
+
+
+<body>
+    <iframe
+        name="hiddenConfirm"
+        style="display:none;">
+    </iframe>
+
+    <div class="main-contain">
+        <div class="banner">
+            <div class="banner-left"> <img class="logo" src="images/NB.png" alt=""></div>
+            <div class="banner-lines"></div>
+            <div class="banner-lines"></div>
+            <div class="banner-middle"><p>NICHOLAS BAAH-BOISON MINISTRIES</p></div>
+            <div class="banner-right"><img class="pastor" src="images/icon.png" alt=""></div>
+                
+        </div>
+
+
+<div class="form-card">
+
+    <div class="title">
+        <h2>SONS, DAUGHTERS AND PARTNERS RETREAT 2026 REGISTRATION</h2>
+        <p>Please complete the form below.</p>
+    </div>
+    
+    <form id="reg-Form" action="https://docs.google.com/forms/d/e/1FAIpQLSe4ev2S1BGODNYeaLRG1tJ8A5D97Q8p9hbCdsLOxXaZohujOQ/formResponse" method="post" target="hiddenConfirm" onsubmit="submitted=true">
+            <div class="content">
+                <label for="entry.483872491">1. Name</label>
+                <input type="text" name="entry.483872491" placeholder="Kofi Barns" pattern="^[A-Za-z'-]+(?:\s+[A-Za-z'-]+){1,3}$" required>
+            </div>
+            
+            <div class="content">
+                <label>2. Gender</label>
+                <div class="gender-group">
+                    <label class="gender-option">
+                        <input type="radio"
+                            name="entry.1170395350"
+                            value="Male"
+                            required>
+                            Male
+                    </label>
+
+                    <label class="gender-option">
+                        <input type="radio"
+                            name="entry.1170395350"
+                            value="Female">
+                            Female
+                    </label>
+                </div>
+            </div>
+            <div class="content">
+                <label for="entry.1379016663">3. Active Contact Number</label>
+                <input type="tel" name="entry.1379016663" placeholder="0245739310" pattern="[0-9]{10}" inputmode="numeric" maxlength="10" minlength="10" required>
+            </div>
+            
+            <div class="content">
+                <label for="entry.852529531">4. Feld of Work / Study</label>
+                <input type="text" name="entry.852529531" placeholder="Kofi Barns" required>
+            </div>
+
+            <div class="content">
+                <label for="entry.748813142">5. Emergency Contact Name</label>
+                <input type="text" name="entry.748813142" placeholder="Sarah Nyame" pattern="^[A-Za-z'-]+(?:\s+[A-Za-z'-]+){1,3}$" required>
+            </div>
+
+            <div class="content">
+                <label for="entry.613164390">6. Emergency Contact Number</label>
+                <input type="text" name="entry.613164390" placeholder="0505741037" pattern="[0-9]{10}" inputmode="numeric" required>
+            </div>
+            
+            <div class="content">
+                <label for="entry.1232626210">7. Relationship to Emergency Contact</label>
+                <input type="text" name="entry.1232626210" placeholder="Eg. Brother, Sister, Mother, etc" required>
+            </div>
+            
+            <div class="content">
+                <label>8. Marital Status</label>
+                <div class="gender-group">
+                    <label class="gender-option">
+                        <input type="radio"
+                            name="entry.1170395350"
+                            value="Married"
+                            onclick="showBranch('married')"
+                            required>
+                            Married
+                    </label>
+
+                    <label class="gender-option">
+                        <input type="radio"
+                            name="entry.1170395350"
+                            onclick="showBranch('single')"
+                            value="Single">
+                            Single
+                    </label>
+                </div>
+            </div>
+
+            
+            <div class="content-hide" id="marriedQuestion">
+                <label>9. Is your spouse attending the retreat with you?</label>
+                <div class="gender-group">
+                    <label class="gender-option">
+                        <input type="radio"
+                            name="entry.1170395352"
+                            onclick="showSpouseBranch('Yes')"
+                            onchange="spouseComingChanged(this.value)"
+                            value="Yes"
+                            required>
+                            Yes
+                    </label>
+
+                    <label class="gender-option">
+                        <input type="radio"
+                            name="entry.1170395352"
+                            onclick="showSpouseBranch('No')"
+                            onchange="spouseComingChanged(this.value)"
+                            value="No">
+                            No
+                    </label>
+                </div>
+            </div>
+
+            <div class="single-content" id="singleContainer">
+                <label for="entry.1232626210">Single Registration</label>
+                <input type="text" name="entry.1232626210" placeholder="Eg. Brother, Sister, Mother, etc" required>
+            </div>
+
+            <div class="married-content" id="marriedContainer">
+                <label for="entry.1232626210">Couple Registration</label>
+                <input type="text" name="entry.1232626210" placeholder="Eg. Brother, Sister, Mother, etc" required>
+            </div>
+
+
+            <div>
+                <button type="submit">SUBMIT</button>
+            </div>
+
+    </form>
+</div>
+            <!--DECLARATION
+            <div>
+                <label>Declaration</label>
+                <label class="declaration">
+                    <input
+                        type="checkbox"
+                        name="entry.2066710146"
+                        value="I declare that the information provided in this form is true and accurate to the best of my knowledge."
+                        required>
+                        <span>
+                            I declare that the information provided in this form is true and accurate to the best of my knowledge.
+                        </span>
+                </label>
+            </div> 
+            -->
+
+
+    <script>
+            document.getElementById("reg-Form").addEventListener("submit", function() {
+            setTimeout(() => {
+                window.location.href = "success.html";
+                this.reset();
+            }, 4000);
+        });
+
+          function showBranch(status) {
+
+    // Hide all sections
+    document.getElementById("marriedQuestion").style.display = "none";
+    document.getElementById("singleContainer").style.display = "none";
+    document.getElementById("marriedContainer").style.display = "none";
+
+    // Reset spouse radio buttons
+    document.querySelectorAll('input[name="entry.1170395352"]').forEach(radio => {
+        radio.checked = false;
+
+        document.querySelectorAll('#singleContainer input, #marriedContainer input')
+    .forEach(input => input.value = '');
+    });
+
+    if (status === "married") {
+        document.getElementById("marriedQuestion").style.display = "block";
+    }
+
+    if (status === "single") {
+        document.getElementById("singleContainer").style.display = "block";
+    }
+}
+
+
+function showSpouseBranch(answer) {
+
+    // Hide both containers first
+    document.getElementById("singleContainer").style.display = "none";
+    document.getElementById("marriedContainer").style.display = "none";
+
+    if (answer === "Yes") {
+        document.getElementById("marriedContainer").style.display = "block";
+    }
+
+    if (answer === "No") {
+        document.getElementById("singleContainer").style.display = "block";
+    }
+}
+
+    </script>
+
+</body>
+</html>
